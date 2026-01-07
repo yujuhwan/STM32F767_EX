@@ -1,0 +1,880 @@
+
+adc.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   000001f8  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000434  080001f8  080001f8  000011f8  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  0800062c  0800062c  00002004  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  0800062c  0800062c  00002004  2**0
+                  CONTENTS
+  4 .ARM          00000000  0800062c  0800062c  00002004  2**0
+                  CONTENTS
+  5 .preinit_array 00000000  0800062c  0800062c  00002004  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  0800062c  0800062c  0000162c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08000630  08000630  00001630  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000004  20000000  08000634  00002000  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          00000028  20000004  08000638  00002004  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000604  2000002c  08000638  0000202c  2**0
+                  ALLOC
+ 11 .ARM.attributes 0000002e  00000000  00000000  00002004  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   00001cf9  00000000  00000000  00002032  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 0000057a  00000000  00000000  00003d2b  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 000001f8  00000000  00000000  000042a8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 00000165  00000000  00000000  000044a0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  00024b04  00000000  00000000  00004605  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   000021d4  00000000  00000000  00029109  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    000e6f65  00000000  00000000  0002b2dd  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  00112242  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  0000060c  00000000  00000000  00112288  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 00000057  00000000  00000000  00112894  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+080001f8 <__do_global_dtors_aux>:
+ 80001f8:	b510      	push	{r4, lr}
+ 80001fa:	4c05      	ldr	r4, [pc, #20]	@ (8000210 <__do_global_dtors_aux+0x18>)
+ 80001fc:	7823      	ldrb	r3, [r4, #0]
+ 80001fe:	b933      	cbnz	r3, 800020e <__do_global_dtors_aux+0x16>
+ 8000200:	4b04      	ldr	r3, [pc, #16]	@ (8000214 <__do_global_dtors_aux+0x1c>)
+ 8000202:	b113      	cbz	r3, 800020a <__do_global_dtors_aux+0x12>
+ 8000204:	4804      	ldr	r0, [pc, #16]	@ (8000218 <__do_global_dtors_aux+0x20>)
+ 8000206:	f3af 8000 	nop.w
+ 800020a:	2301      	movs	r3, #1
+ 800020c:	7023      	strb	r3, [r4, #0]
+ 800020e:	bd10      	pop	{r4, pc}
+ 8000210:	20000004 	.word	0x20000004
+ 8000214:	00000000 	.word	0x00000000
+ 8000218:	08000614 	.word	0x08000614
+
+0800021c <frame_dummy>:
+ 800021c:	b508      	push	{r3, lr}
+ 800021e:	4b03      	ldr	r3, [pc, #12]	@ (800022c <frame_dummy+0x10>)
+ 8000220:	b11b      	cbz	r3, 800022a <frame_dummy+0xe>
+ 8000222:	4903      	ldr	r1, [pc, #12]	@ (8000230 <frame_dummy+0x14>)
+ 8000224:	4803      	ldr	r0, [pc, #12]	@ (8000234 <frame_dummy+0x18>)
+ 8000226:	f3af 8000 	nop.w
+ 800022a:	bd08      	pop	{r3, pc}
+ 800022c:	00000000 	.word	0x00000000
+ 8000230:	20000008 	.word	0x20000008
+ 8000234:	08000614 	.word	0x08000614
+
+08000238 <SCB_EnableICache>:
+/**
+  \brief   Enable I-Cache
+  \details Turns on I-Cache
+  */
+__STATIC_INLINE void SCB_EnableICache (void)
+{
+ 8000238:	b480      	push	{r7}
+ 800023a:	af00      	add	r7, sp, #0
+  \details Acts as a special kind of Data Memory Barrier.
+           It completes when all explicit memory accesses before this instruction complete.
+ */
+__STATIC_FORCEINLINE void __DSB(void)
+{
+  __ASM volatile ("dsb 0xF":::"memory");
+ 800023c:	f3bf 8f4f 	dsb	sy
+}
+ 8000240:	bf00      	nop
+  __ASM volatile ("isb 0xF":::"memory");
+ 8000242:	f3bf 8f6f 	isb	sy
+}
+ 8000246:	bf00      	nop
+  #if defined (__ICACHE_PRESENT) && (__ICACHE_PRESENT == 1U)
+    __DSB();
+    __ISB();
+    SCB->ICIALLU = 0UL;                     /* invalidate I-Cache */
+ 8000248:	4b0d      	ldr	r3, [pc, #52]	@ (8000280 <SCB_EnableICache+0x48>)
+ 800024a:	2200      	movs	r2, #0
+ 800024c:	f8c3 2250 	str.w	r2, [r3, #592]	@ 0x250
+  __ASM volatile ("dsb 0xF":::"memory");
+ 8000250:	f3bf 8f4f 	dsb	sy
+}
+ 8000254:	bf00      	nop
+  __ASM volatile ("isb 0xF":::"memory");
+ 8000256:	f3bf 8f6f 	isb	sy
+}
+ 800025a:	bf00      	nop
+    __DSB();
+    __ISB();
+    SCB->CCR |=  (uint32_t)SCB_CCR_IC_Msk;  /* enable I-Cache */
+ 800025c:	4b08      	ldr	r3, [pc, #32]	@ (8000280 <SCB_EnableICache+0x48>)
+ 800025e:	695b      	ldr	r3, [r3, #20]
+ 8000260:	4a07      	ldr	r2, [pc, #28]	@ (8000280 <SCB_EnableICache+0x48>)
+ 8000262:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 8000266:	6153      	str	r3, [r2, #20]
+  __ASM volatile ("dsb 0xF":::"memory");
+ 8000268:	f3bf 8f4f 	dsb	sy
+}
+ 800026c:	bf00      	nop
+  __ASM volatile ("isb 0xF":::"memory");
+ 800026e:	f3bf 8f6f 	isb	sy
+}
+ 8000272:	bf00      	nop
+    __DSB();
+    __ISB();
+  #endif
+}
+ 8000274:	bf00      	nop
+ 8000276:	46bd      	mov	sp, r7
+ 8000278:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 800027c:	4770      	bx	lr
+ 800027e:	bf00      	nop
+ 8000280:	e000ed00 	.word	0xe000ed00
+
+08000284 <SCB_EnableDCache>:
+/**
+  \brief   Enable D-Cache
+  \details Turns on D-Cache
+  */
+__STATIC_INLINE void SCB_EnableDCache (void)
+{
+ 8000284:	b480      	push	{r7}
+ 8000286:	b085      	sub	sp, #20
+ 8000288:	af00      	add	r7, sp, #0
+  #if defined (__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
+    uint32_t ccsidr;
+    uint32_t sets;
+    uint32_t ways;
+
+    SCB->CSSELR = 0U; /*(0U << 1U) | 0U;*/  /* Level 1 data cache */
+ 800028a:	4b1f      	ldr	r3, [pc, #124]	@ (8000308 <SCB_EnableDCache+0x84>)
+ 800028c:	2200      	movs	r2, #0
+ 800028e:	f8c3 2084 	str.w	r2, [r3, #132]	@ 0x84
+  __ASM volatile ("dsb 0xF":::"memory");
+ 8000292:	f3bf 8f4f 	dsb	sy
+}
+ 8000296:	bf00      	nop
+    __DSB();
+
+    ccsidr = SCB->CCSIDR;
+ 8000298:	4b1b      	ldr	r3, [pc, #108]	@ (8000308 <SCB_EnableDCache+0x84>)
+ 800029a:	f8d3 3080 	ldr.w	r3, [r3, #128]	@ 0x80
+ 800029e:	607b      	str	r3, [r7, #4]
+
+                                            /* invalidate D-Cache */
+    sets = (uint32_t)(CCSIDR_SETS(ccsidr));
+ 80002a0:	687b      	ldr	r3, [r7, #4]
+ 80002a2:	0b5b      	lsrs	r3, r3, #13
+ 80002a4:	f3c3 030e 	ubfx	r3, r3, #0, #15
+ 80002a8:	60fb      	str	r3, [r7, #12]
+    do {
+      ways = (uint32_t)(CCSIDR_WAYS(ccsidr));
+ 80002aa:	687b      	ldr	r3, [r7, #4]
+ 80002ac:	08db      	lsrs	r3, r3, #3
+ 80002ae:	f3c3 0309 	ubfx	r3, r3, #0, #10
+ 80002b2:	60bb      	str	r3, [r7, #8]
+      do {
+        SCB->DCISW = (((sets << SCB_DCISW_SET_Pos) & SCB_DCISW_SET_Msk) |
+ 80002b4:	68fb      	ldr	r3, [r7, #12]
+ 80002b6:	015a      	lsls	r2, r3, #5
+ 80002b8:	f643 73e0 	movw	r3, #16352	@ 0x3fe0
+ 80002bc:	4013      	ands	r3, r2
+                      ((ways << SCB_DCISW_WAY_Pos) & SCB_DCISW_WAY_Msk)  );
+ 80002be:	68ba      	ldr	r2, [r7, #8]
+ 80002c0:	0792      	lsls	r2, r2, #30
+        SCB->DCISW = (((sets << SCB_DCISW_SET_Pos) & SCB_DCISW_SET_Msk) |
+ 80002c2:	4911      	ldr	r1, [pc, #68]	@ (8000308 <SCB_EnableDCache+0x84>)
+ 80002c4:	4313      	orrs	r3, r2
+ 80002c6:	f8c1 3260 	str.w	r3, [r1, #608]	@ 0x260
+        #if defined ( __CC_ARM )
+          __schedule_barrier();
+        #endif
+      } while (ways-- != 0U);
+ 80002ca:	68bb      	ldr	r3, [r7, #8]
+ 80002cc:	1e5a      	subs	r2, r3, #1
+ 80002ce:	60ba      	str	r2, [r7, #8]
+ 80002d0:	2b00      	cmp	r3, #0
+ 80002d2:	d1ef      	bne.n	80002b4 <SCB_EnableDCache+0x30>
+    } while(sets-- != 0U);
+ 80002d4:	68fb      	ldr	r3, [r7, #12]
+ 80002d6:	1e5a      	subs	r2, r3, #1
+ 80002d8:	60fa      	str	r2, [r7, #12]
+ 80002da:	2b00      	cmp	r3, #0
+ 80002dc:	d1e5      	bne.n	80002aa <SCB_EnableDCache+0x26>
+  __ASM volatile ("dsb 0xF":::"memory");
+ 80002de:	f3bf 8f4f 	dsb	sy
+}
+ 80002e2:	bf00      	nop
+    __DSB();
+
+    SCB->CCR |=  (uint32_t)SCB_CCR_DC_Msk;  /* enable D-Cache */
+ 80002e4:	4b08      	ldr	r3, [pc, #32]	@ (8000308 <SCB_EnableDCache+0x84>)
+ 80002e6:	695b      	ldr	r3, [r3, #20]
+ 80002e8:	4a07      	ldr	r2, [pc, #28]	@ (8000308 <SCB_EnableDCache+0x84>)
+ 80002ea:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+ 80002ee:	6153      	str	r3, [r2, #20]
+  __ASM volatile ("dsb 0xF":::"memory");
+ 80002f0:	f3bf 8f4f 	dsb	sy
+}
+ 80002f4:	bf00      	nop
+  __ASM volatile ("isb 0xF":::"memory");
+ 80002f6:	f3bf 8f6f 	isb	sy
+}
+ 80002fa:	bf00      	nop
+
+    __DSB();
+    __ISB();
+  #endif
+}
+ 80002fc:	bf00      	nop
+ 80002fe:	3714      	adds	r7, #20
+ 8000300:	46bd      	mov	sp, r7
+ 8000302:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000306:	4770      	bx	lr
+ 8000308:	e000ed00 	.word	0xe000ed00
+
+0800030c <Initialize_MCU>:
+#define ADC_RES     4095.0f           // 12-bit ADC 최대값
+volatile uint16_t adc_raw = 0;        // ADC 원시값
+volatile float    throttle_V = 0.0f;  // 전압 환산값
+
+void Initialize_MCU(void) /* initialize STM32F767VGT6 MCU */
+{
+ 800030c:	b580      	push	{r7, lr}
+ 800030e:	af00      	add	r7, sp, #0
+    // (1) 명령 캐시 및 데이터 캐시 설정
+    SCB_EnableICache(); // enable L1 instruction cache
+ 8000310:	f7ff ff92 	bl	8000238 <SCB_EnableICache>
+    SCB_EnableDCache(); // enable L1 data cache
+ 8000314:	f7ff ffb6 	bl	8000284 <SCB_EnableDCache>
+
+    // (2) ART 가속기, 프리페치 버퍼, 웨이트 사이클 설정
+    FLASH->ACR = 0x00000307; // 7 waits, enable ART accelerator and prefetch
+ 8000318:	4b35      	ldr	r3, [pc, #212]	@ (80003f0 <Initialize_MCU+0xe4>)
+ 800031a:	f240 3207 	movw	r2, #775	@ 0x307
+ 800031e:	601a      	str	r2, [r3, #0]
+
+    // (3) HSE 및 PLL 설정(시스템 클록 SYSCLK = 216MHz)
+    RCC->CR |= 0x00010001; // HSE on, HSI on
+ 8000320:	4b34      	ldr	r3, [pc, #208]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000322:	681b      	ldr	r3, [r3, #0]
+ 8000324:	4a33      	ldr	r2, [pc, #204]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000326:	f043 1301 	orr.w	r3, r3, #65537	@ 0x10001
+ 800032a:	6013      	str	r3, [r2, #0]
+    while((RCC->CR & 0x00000002) == 0); // wait until HSIRDY = 1
+ 800032c:	bf00      	nop
+ 800032e:	4b31      	ldr	r3, [pc, #196]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000330:	681b      	ldr	r3, [r3, #0]
+ 8000332:	f003 0302 	and.w	r3, r3, #2
+ 8000336:	2b00      	cmp	r3, #0
+ 8000338:	d0f9      	beq.n	800032e <Initialize_MCU+0x22>
+    RCC->CFGR = 0x00000000; // SYSCLK = HSI
+ 800033a:	4b2e      	ldr	r3, [pc, #184]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 800033c:	2200      	movs	r2, #0
+ 800033e:	609a      	str	r2, [r3, #8]
+    while((RCC->CFGR & 0x0000000C) != 0); // wait until SYSCLK = HSI
+ 8000340:	bf00      	nop
+ 8000342:	4b2c      	ldr	r3, [pc, #176]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000344:	689b      	ldr	r3, [r3, #8]
+ 8000346:	f003 030c 	and.w	r3, r3, #12
+ 800034a:	2b00      	cmp	r3, #0
+ 800034c:	d1f9      	bne.n	8000342 <Initialize_MCU+0x36>
+
+    RCC->CR = 0x00010001; // PLL off, HSE on, HSI on
+ 800034e:	4b29      	ldr	r3, [pc, #164]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000350:	f04f 1201 	mov.w	r2, #65537	@ 0x10001
+ 8000354:	601a      	str	r2, [r3, #0]
+    RCC->PLLCFGR = 0x09403608; // SYSCLK = HSE*PLLN/PLLM/PLLP = 16MHz*216/8/2 = 216MHz
+ 8000356:	4b27      	ldr	r3, [pc, #156]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000358:	4a27      	ldr	r2, [pc, #156]	@ (80003f8 <Initialize_MCU+0xec>)
+ 800035a:	605a      	str	r2, [r3, #4]
+                               // PLL48CK = HSE*PLLN/PLLM/PLLQ = 16MHz*216/8/9 = 48MHz
+    RCC->CR = 0x01010001; // PLL on, HSE on, HSI on
+ 800035c:	4b25      	ldr	r3, [pc, #148]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 800035e:	4a27      	ldr	r2, [pc, #156]	@ (80003fc <Initialize_MCU+0xf0>)
+ 8000360:	601a      	str	r2, [r3, #0]
+    while((RCC->CR & 0x02000000) == 0); // wait until PLLRDY = 1
+ 8000362:	bf00      	nop
+ 8000364:	4b23      	ldr	r3, [pc, #140]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000366:	681b      	ldr	r3, [r3, #0]
+ 8000368:	f003 7300 	and.w	r3, r3, #33554432	@ 0x2000000
+ 800036c:	2b00      	cmp	r3, #0
+ 800036e:	d0f9      	beq.n	8000364 <Initialize_MCU+0x58>
+
+    // (4) 오버드라이브 설정
+    RCC->APB1ENR |= 0x10000000; // 전원모듈 클록(PWREN = 1)
+ 8000370:	4b20      	ldr	r3, [pc, #128]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000372:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+ 8000374:	4a1f      	ldr	r2, [pc, #124]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 8000376:	f043 5380 	orr.w	r3, r3, #268435456	@ 0x10000000
+ 800037a:	6413      	str	r3, [r2, #64]	@ 0x40
+    PWR->CR1 |= 0x00010000; // over-drive enable(ODEN = 1)
+ 800037c:	4b20      	ldr	r3, [pc, #128]	@ (8000400 <Initialize_MCU+0xf4>)
+ 800037e:	681b      	ldr	r3, [r3, #0]
+ 8000380:	4a1f      	ldr	r2, [pc, #124]	@ (8000400 <Initialize_MCU+0xf4>)
+ 8000382:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+ 8000386:	6013      	str	r3, [r2, #0]
+    while((PWR->CSR1 & 0x00010000) == 0); // ODRDY = 1 ?
+ 8000388:	bf00      	nop
+ 800038a:	4b1d      	ldr	r3, [pc, #116]	@ (8000400 <Initialize_MCU+0xf4>)
+ 800038c:	685b      	ldr	r3, [r3, #4]
+ 800038e:	f403 3380 	and.w	r3, r3, #65536	@ 0x10000
+ 8000392:	2b00      	cmp	r3, #0
+ 8000394:	d0f9      	beq.n	800038a <Initialize_MCU+0x7e>
+    PWR->CR1 |= 0x00020000; // over-drive switching enable(ODSWEN = 1)
+ 8000396:	4b1a      	ldr	r3, [pc, #104]	@ (8000400 <Initialize_MCU+0xf4>)
+ 8000398:	681b      	ldr	r3, [r3, #0]
+ 800039a:	4a19      	ldr	r2, [pc, #100]	@ (8000400 <Initialize_MCU+0xf4>)
+ 800039c:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 80003a0:	6013      	str	r3, [r2, #0]
+    while((PWR->CSR1 & 0x00020000) == 0); // ODSRDY = 1 ?
+ 80003a2:	bf00      	nop
+ 80003a4:	4b16      	ldr	r3, [pc, #88]	@ (8000400 <Initialize_MCU+0xf4>)
+ 80003a6:	685b      	ldr	r3, [r3, #4]
+ 80003a8:	f403 3300 	and.w	r3, r3, #131072	@ 0x20000
+ 80003ac:	2b00      	cmp	r3, #0
+ 80003ae:	d0f9      	beq.n	80003a4 <Initialize_MCU+0x98>
+
+    // (5) 주변장치 클록 설정(APB1CLK = APB2CLK = 54MHz)
+    RCC->CFGR = 0x3040B402; // SYSCLK = PLL, AHB = 216MHz, APB1 = APB2 = 54MHz
+ 80003b0:	4b10      	ldr	r3, [pc, #64]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003b2:	4a14      	ldr	r2, [pc, #80]	@ (8000404 <Initialize_MCU+0xf8>)
+ 80003b4:	609a      	str	r2, [r3, #8]
+    RCC->DCKCFGR1 = 0x01000000; // TIMxCLK = 216MHz
+ 80003b6:	4b0f      	ldr	r3, [pc, #60]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003b8:	f04f 7280 	mov.w	r2, #16777216	@ 0x1000000
+ 80003bc:	f8c3 208c 	str.w	r2, [r3, #140]	@ 0x8c
+    while((RCC->CFGR & 0x0000000C) != 0x00000008); // wait until SYSCLK = PLL
+ 80003c0:	bf00      	nop
+ 80003c2:	4b0c      	ldr	r3, [pc, #48]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003c4:	689b      	ldr	r3, [r3, #8]
+ 80003c6:	f003 030c 	and.w	r3, r3, #12
+ 80003ca:	2b08      	cmp	r3, #8
+ 80003cc:	d1f9      	bne.n	80003c2 <Initialize_MCU+0xb6>
+    RCC->CR |= 0x00080000; // CSS on
+ 80003ce:	4b09      	ldr	r3, [pc, #36]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003d0:	681b      	ldr	r3, [r3, #0]
+ 80003d2:	4a08      	ldr	r2, [pc, #32]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003d4:	f443 2300 	orr.w	r3, r3, #524288	@ 0x80000
+ 80003d8:	6013      	str	r3, [r2, #0]
+
+    // (6) I/O 보상 설정
+    RCC->APB2ENR |= 0x00004000; // 주변장치 클록(SYSCFG = 1)
+ 80003da:	4b06      	ldr	r3, [pc, #24]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003dc:	6c5b      	ldr	r3, [r3, #68]	@ 0x44
+ 80003de:	4a05      	ldr	r2, [pc, #20]	@ (80003f4 <Initialize_MCU+0xe8>)
+ 80003e0:	f443 4380 	orr.w	r3, r3, #16384	@ 0x4000
+ 80003e4:	6453      	str	r3, [r2, #68]	@ 0x44
+    SYSCFG->CMPCR = 0x00000001; // enable compensation cell
+ 80003e6:	4b08      	ldr	r3, [pc, #32]	@ (8000408 <Initialize_MCU+0xfc>)
+ 80003e8:	2201      	movs	r2, #1
+ 80003ea:	621a      	str	r2, [r3, #32]
+}
+ 80003ec:	bf00      	nop
+ 80003ee:	bd80      	pop	{r7, pc}
+ 80003f0:	40023c00 	.word	0x40023c00
+ 80003f4:	40023800 	.word	0x40023800
+ 80003f8:	09403608 	.word	0x09403608
+ 80003fc:	01010001 	.word	0x01010001
+ 8000400:	40007000 	.word	0x40007000
+ 8000404:	3040b402 	.word	0x3040b402
+ 8000408:	40013800 	.word	0x40013800
+
+0800040c <main>:
+int main(void)
+{
+ 800040c:	b580      	push	{r7, lr}
+ 800040e:	af00      	add	r7, sp, #0
+/* ------------------------------------------------------------------
+ * 0) 시스템 클록 및 캐시 초기화 (216 MHz) – 사용자 함수
+ * -----------------------------------------------------------------*/
+    Initialize_MCU();
+ 8000410:	f7ff ff7c 	bl	800030c <Initialize_MCU>
+/* ------------------------------------------------------------------
+ * 1) GPIO 클럭 활성화 (GPIOA)
+ *    RCC_AHB1ENR 비트 구조:
+ *        [0] GPIOAEN
+ * -----------------------------------------------------------------*/
+    RCC->AHB1ENR |= 0x00000001;       // 0000 0001 → A ON
+ 8000414:	4b25      	ldr	r3, [pc, #148]	@ (80004ac <main+0xa0>)
+ 8000416:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000418:	4a24      	ldr	r2, [pc, #144]	@ (80004ac <main+0xa0>)
+ 800041a:	f043 0301 	orr.w	r3, r3, #1
+ 800041e:	6313      	str	r3, [r2, #48]	@ 0x30
+
+/* ------------------------------------------------------------------
+ * 3) PA7 = 아날로그 입력 (ADC1_IN7)
+ *    MODER7[15:14] = 11 (Analog)
+ * -----------------------------------------------------------------*/
+    GPIOA->MODER |=  0x0000C000;      // 11
+ 8000420:	4b23      	ldr	r3, [pc, #140]	@ (80004b0 <main+0xa4>)
+ 8000422:	681b      	ldr	r3, [r3, #0]
+ 8000424:	4a22      	ldr	r2, [pc, #136]	@ (80004b0 <main+0xa4>)
+ 8000426:	f443 4340 	orr.w	r3, r3, #49152	@ 0xc000
+ 800042a:	6013      	str	r3, [r2, #0]
+/* ------------------------------------------------------------------
+ * 4) ADC1 클럭 & 공통 프리스케일
+ *    - APB2(PCLK2)= 54 MHz (Initialize_MCU 설정)
+ *    - ADC->CCR[17:16] = 10 → PCLK2 / 6 = 9 MHz  (데이터시트 최대 36 MHz 이하)
+ * -----------------------------------------------------------------*/
+    RCC->APB2ENR |= 0x00000100;       // ADC1EN = 1
+ 800042c:	4b1f      	ldr	r3, [pc, #124]	@ (80004ac <main+0xa0>)
+ 800042e:	6c5b      	ldr	r3, [r3, #68]	@ 0x44
+ 8000430:	4a1e      	ldr	r2, [pc, #120]	@ (80004ac <main+0xa0>)
+ 8000432:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+ 8000436:	6453      	str	r3, [r2, #68]	@ 0x44
+    ADC->CCR     |=  0x00020000;      // 0000 0000 0000 0010 0000 0000 0000 0000
+ 8000438:	4b1e      	ldr	r3, [pc, #120]	@ (80004b4 <main+0xa8>)
+ 800043a:	685b      	ldr	r3, [r3, #4]
+ 800043c:	4a1d      	ldr	r2, [pc, #116]	@ (80004b4 <main+0xa8>)
+ 800043e:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 8000442:	6053      	str	r3, [r2, #4]
+ * 5) ADC1 단일-변환 설정
+ *    CR2 : ADON=1, CONT=0 (Single), ALIGN=0 (Right)
+ *    SMPR2: 채널7 샘플타임 [23:21] = 011 → 56 cycles ≒ 6.2 µs @ 9 MHz
+ *    SQR1: L=0 (총 1 변환)  /  SQR3: SQ1 = 7
+ * -----------------------------------------------------------------*/
+    ADC1->CR2   = 0x00000001;         // ADON
+ 8000444:	4b1c      	ldr	r3, [pc, #112]	@ (80004b8 <main+0xac>)
+ 8000446:	2201      	movs	r2, #1
+ 8000448:	609a      	str	r2, [r3, #8]
+    ADC1->SMPR2 |= (0x03 << 21);      // 011
+ 800044a:	4b1b      	ldr	r3, [pc, #108]	@ (80004b8 <main+0xac>)
+ 800044c:	691b      	ldr	r3, [r3, #16]
+ 800044e:	4a1a      	ldr	r2, [pc, #104]	@ (80004b8 <main+0xac>)
+ 8000450:	f443 03c0 	orr.w	r3, r3, #6291456	@ 0x600000
+ 8000454:	6113      	str	r3, [r2, #16]
+    ADC1->SQR3  |=  0x00000007;       // 채널 7
+ 8000456:	4b18      	ldr	r3, [pc, #96]	@ (80004b8 <main+0xac>)
+ 8000458:	6b5b      	ldr	r3, [r3, #52]	@ 0x34
+ 800045a:	4a17      	ldr	r2, [pc, #92]	@ (80004b8 <main+0xac>)
+ 800045c:	f043 0307 	orr.w	r3, r3, #7
+ 8000460:	6353      	str	r3, [r2, #52]	@ 0x34
+
+/* --------------------------- 메인 루프 -------------------------- */
+    while (1)
+    {
+        /* -------- 쓰로틀 ADC 단일 변환 -------- */
+        ADC1->CR2 |= 0x40000000;                  // SWSTART (bit 30)
+ 8000462:	4b15      	ldr	r3, [pc, #84]	@ (80004b8 <main+0xac>)
+ 8000464:	689b      	ldr	r3, [r3, #8]
+ 8000466:	4a14      	ldr	r2, [pc, #80]	@ (80004b8 <main+0xac>)
+ 8000468:	f043 4380 	orr.w	r3, r3, #1073741824	@ 0x40000000
+ 800046c:	6093      	str	r3, [r2, #8]
+
+        while ((ADC1->SR & 0x00000002) == 0);     // EOC 대기
+ 800046e:	bf00      	nop
+ 8000470:	4b11      	ldr	r3, [pc, #68]	@ (80004b8 <main+0xac>)
+ 8000472:	681b      	ldr	r3, [r3, #0]
+ 8000474:	f003 0302 	and.w	r3, r3, #2
+ 8000478:	2b00      	cmp	r3, #0
+ 800047a:	d0f9      	beq.n	8000470 <main+0x64>
+
+        adc_raw    = ADC1->DR;                    // 데이터 읽기(EOC 클리어)
+ 800047c:	4b0e      	ldr	r3, [pc, #56]	@ (80004b8 <main+0xac>)
+ 800047e:	6cdb      	ldr	r3, [r3, #76]	@ 0x4c
+ 8000480:	b29a      	uxth	r2, r3
+ 8000482:	4b0e      	ldr	r3, [pc, #56]	@ (80004bc <main+0xb0>)
+ 8000484:	801a      	strh	r2, [r3, #0]
+        throttle_V = (adc_raw * VREF) / ADC_RES;  // 전압 환산
+ 8000486:	4b0d      	ldr	r3, [pc, #52]	@ (80004bc <main+0xb0>)
+ 8000488:	881b      	ldrh	r3, [r3, #0]
+ 800048a:	b29b      	uxth	r3, r3
+ 800048c:	ee07 3a90 	vmov	s15, r3
+ 8000490:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+ 8000494:	ed9f 7a0a 	vldr	s14, [pc, #40]	@ 80004c0 <main+0xb4>
+ 8000498:	ee27 7a87 	vmul.f32	s14, s15, s14
+ 800049c:	eddf 6a09 	vldr	s13, [pc, #36]	@ 80004c4 <main+0xb8>
+ 80004a0:	eec7 7a26 	vdiv.f32	s15, s14, s13
+ 80004a4:	4b08      	ldr	r3, [pc, #32]	@ (80004c8 <main+0xbc>)
+ 80004a6:	edc3 7a00 	vstr	s15, [r3]
+        ADC1->CR2 |= 0x40000000;                  // SWSTART (bit 30)
+ 80004aa:	e7da      	b.n	8000462 <main+0x56>
+ 80004ac:	40023800 	.word	0x40023800
+ 80004b0:	40020000 	.word	0x40020000
+ 80004b4:	40012300 	.word	0x40012300
+ 80004b8:	40012000 	.word	0x40012000
+ 80004bc:	20000020 	.word	0x20000020
+ 80004c0:	40533333 	.word	0x40533333
+ 80004c4:	457ff000 	.word	0x457ff000
+ 80004c8:	20000024 	.word	0x20000024
+
+080004cc <NMI_Handler>:
+/******************************************************************************/
+/**
+  * @brief This function handles Non maskable interrupt.
+  */
+void NMI_Handler(void)
+{
+ 80004cc:	b480      	push	{r7}
+ 80004ce:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN NonMaskableInt_IRQn 0 */
+
+  /* USER CODE END NonMaskableInt_IRQn 0 */
+  /* USER CODE BEGIN NonMaskableInt_IRQn 1 */
+   while (1)
+ 80004d0:	bf00      	nop
+ 80004d2:	e7fd      	b.n	80004d0 <NMI_Handler+0x4>
+
+080004d4 <HardFault_Handler>:
+
+/**
+  * @brief This function handles Hard fault interrupt.
+  */
+void HardFault_Handler(void)
+{
+ 80004d4:	b480      	push	{r7}
+ 80004d6:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN HardFault_IRQn 0 */
+
+  /* USER CODE END HardFault_IRQn 0 */
+  while (1)
+ 80004d8:	bf00      	nop
+ 80004da:	e7fd      	b.n	80004d8 <HardFault_Handler+0x4>
+
+080004dc <MemManage_Handler>:
+
+/**
+  * @brief This function handles Memory management fault.
+  */
+void MemManage_Handler(void)
+{
+ 80004dc:	b480      	push	{r7}
+ 80004de:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN MemoryManagement_IRQn 0 */
+
+  /* USER CODE END MemoryManagement_IRQn 0 */
+  while (1)
+ 80004e0:	bf00      	nop
+ 80004e2:	e7fd      	b.n	80004e0 <MemManage_Handler+0x4>
+
+080004e4 <BusFault_Handler>:
+
+/**
+  * @brief This function handles Pre-fetch fault, memory access fault.
+  */
+void BusFault_Handler(void)
+{
+ 80004e4:	b480      	push	{r7}
+ 80004e6:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN BusFault_IRQn 0 */
+
+  /* USER CODE END BusFault_IRQn 0 */
+  while (1)
+ 80004e8:	bf00      	nop
+ 80004ea:	e7fd      	b.n	80004e8 <BusFault_Handler+0x4>
+
+080004ec <UsageFault_Handler>:
+
+/**
+  * @brief This function handles Undefined instruction or illegal state.
+  */
+void UsageFault_Handler(void)
+{
+ 80004ec:	b480      	push	{r7}
+ 80004ee:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN UsageFault_IRQn 0 */
+
+  /* USER CODE END UsageFault_IRQn 0 */
+  while (1)
+ 80004f0:	bf00      	nop
+ 80004f2:	e7fd      	b.n	80004f0 <UsageFault_Handler+0x4>
+
+080004f4 <SVC_Handler>:
+
+/**
+  * @brief This function handles System service call via SWI instruction.
+  */
+void SVC_Handler(void)
+{
+ 80004f4:	b480      	push	{r7}
+ 80004f6:	af00      	add	r7, sp, #0
+
+  /* USER CODE END SVCall_IRQn 0 */
+  /* USER CODE BEGIN SVCall_IRQn 1 */
+
+  /* USER CODE END SVCall_IRQn 1 */
+}
+ 80004f8:	bf00      	nop
+ 80004fa:	46bd      	mov	sp, r7
+ 80004fc:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000500:	4770      	bx	lr
+
+08000502 <DebugMon_Handler>:
+
+/**
+  * @brief This function handles Debug monitor.
+  */
+void DebugMon_Handler(void)
+{
+ 8000502:	b480      	push	{r7}
+ 8000504:	af00      	add	r7, sp, #0
+
+  /* USER CODE END DebugMonitor_IRQn 0 */
+  /* USER CODE BEGIN DebugMonitor_IRQn 1 */
+
+  /* USER CODE END DebugMonitor_IRQn 1 */
+}
+ 8000506:	bf00      	nop
+ 8000508:	46bd      	mov	sp, r7
+ 800050a:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 800050e:	4770      	bx	lr
+
+08000510 <PendSV_Handler>:
+
+/**
+  * @brief This function handles Pendable request for system service.
+  */
+void PendSV_Handler(void)
+{
+ 8000510:	b480      	push	{r7}
+ 8000512:	af00      	add	r7, sp, #0
+
+  /* USER CODE END PendSV_IRQn 0 */
+  /* USER CODE BEGIN PendSV_IRQn 1 */
+
+  /* USER CODE END PendSV_IRQn 1 */
+}
+ 8000514:	bf00      	nop
+ 8000516:	46bd      	mov	sp, r7
+ 8000518:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 800051c:	4770      	bx	lr
+
+0800051e <SysTick_Handler>:
+
+/**
+  * @brief This function handles System tick timer.
+  */
+void SysTick_Handler(void)
+{
+ 800051e:	b580      	push	{r7, lr}
+ 8000520:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN SysTick_IRQn 0 */
+
+  /* USER CODE END SysTick_IRQn 0 */
+  HAL_IncTick();
+ 8000522:	f000 f83f 	bl	80005a4 <HAL_IncTick>
+  /* USER CODE BEGIN SysTick_IRQn 1 */
+
+  /* USER CODE END SysTick_IRQn 1 */
+}
+ 8000526:	bf00      	nop
+ 8000528:	bd80      	pop	{r7, pc}
+	...
+
+0800052c <SystemInit>:
+  *         SystemFrequency variable.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+ 800052c:	b480      	push	{r7}
+ 800052e:	af00      	add	r7, sp, #0
+  /* FPU settings ------------------------------------------------------------*/
+#if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+  SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+ 8000530:	4b06      	ldr	r3, [pc, #24]	@ (800054c <SystemInit+0x20>)
+ 8000532:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+ 8000536:	4a05      	ldr	r2, [pc, #20]	@ (800054c <SystemInit+0x20>)
+ 8000538:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+ 800053c:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+ 8000540:	bf00      	nop
+ 8000542:	46bd      	mov	sp, r7
+ 8000544:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000548:	4770      	bx	lr
+ 800054a:	bf00      	nop
+ 800054c:	e000ed00 	.word	0xe000ed00
+
+08000550 <Reset_Handler>:
+
+    .section  .text.Reset_Handler
+  .weak  Reset_Handler
+  .type  Reset_Handler, %function
+Reset_Handler:  
+  ldr   sp, =_estack      /* set stack pointer */
+ 8000550:	f8df d034 	ldr.w	sp, [pc, #52]	@ 8000588 <LoopFillZerobss+0xe>
+
+/* Call the clock system initialization function.*/
+  bl  SystemInit   
+ 8000554:	f7ff ffea 	bl	800052c <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */  
+  ldr r0, =_sdata
+ 8000558:	480c      	ldr	r0, [pc, #48]	@ (800058c <LoopFillZerobss+0x12>)
+  ldr r1, =_edata
+ 800055a:	490d      	ldr	r1, [pc, #52]	@ (8000590 <LoopFillZerobss+0x16>)
+  ldr r2, =_sidata
+ 800055c:	4a0d      	ldr	r2, [pc, #52]	@ (8000594 <LoopFillZerobss+0x1a>)
+  movs r3, #0
+ 800055e:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 8000560:	e002      	b.n	8000568 <LoopCopyDataInit>
+
+08000562 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 8000562:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 8000564:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 8000566:	3304      	adds	r3, #4
+
+08000568 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 8000568:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 800056a:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 800056c:	d3f9      	bcc.n	8000562 <CopyDataInit>
+  
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 800056e:	4a0a      	ldr	r2, [pc, #40]	@ (8000598 <LoopFillZerobss+0x1e>)
+  ldr r4, =_ebss
+ 8000570:	4c0a      	ldr	r4, [pc, #40]	@ (800059c <LoopFillZerobss+0x22>)
+  movs r3, #0
+ 8000572:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 8000574:	e001      	b.n	800057a <LoopFillZerobss>
+
+08000576 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 8000576:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 8000578:	3204      	adds	r2, #4
+
+0800057a <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 800057a:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 800057c:	d3fb      	bcc.n	8000576 <FillZerobss>
+  
+/* Call static constructors */
+    bl __libc_init_array
+ 800057e:	f000 f825 	bl	80005cc <__libc_init_array>
+/* Call the application's entry point.*/
+  bl  main
+ 8000582:	f7ff ff43 	bl	800040c <main>
+  bx  lr    
+ 8000586:	4770      	bx	lr
+  ldr   sp, =_estack      /* set stack pointer */
+ 8000588:	20080000 	.word	0x20080000
+  ldr r0, =_sdata
+ 800058c:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000590:	20000004 	.word	0x20000004
+  ldr r2, =_sidata
+ 8000594:	08000634 	.word	0x08000634
+  ldr r2, =_sbss
+ 8000598:	20000004 	.word	0x20000004
+  ldr r4, =_ebss
+ 800059c:	2000002c 	.word	0x2000002c
+
+080005a0 <ADC_IRQHandler>:
+ * @retval None       
+*/
+    .section  .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b  Infinite_Loop
+ 80005a0:	e7fe      	b.n	80005a0 <ADC_IRQHandler>
+	...
+
+080005a4 <HAL_IncTick>:
+ * @note This function is declared as __weak to be overwritten in case of other 
+  *      implementations in user file.
+  * @retval None
+  */
+__weak void HAL_IncTick(void)
+{
+ 80005a4:	b480      	push	{r7}
+ 80005a6:	af00      	add	r7, sp, #0
+  uwTick += uwTickFreq;
+ 80005a8:	4b06      	ldr	r3, [pc, #24]	@ (80005c4 <HAL_IncTick+0x20>)
+ 80005aa:	781b      	ldrb	r3, [r3, #0]
+ 80005ac:	461a      	mov	r2, r3
+ 80005ae:	4b06      	ldr	r3, [pc, #24]	@ (80005c8 <HAL_IncTick+0x24>)
+ 80005b0:	681b      	ldr	r3, [r3, #0]
+ 80005b2:	4413      	add	r3, r2
+ 80005b4:	4a04      	ldr	r2, [pc, #16]	@ (80005c8 <HAL_IncTick+0x24>)
+ 80005b6:	6013      	str	r3, [r2, #0]
+}
+ 80005b8:	bf00      	nop
+ 80005ba:	46bd      	mov	sp, r7
+ 80005bc:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80005c0:	4770      	bx	lr
+ 80005c2:	bf00      	nop
+ 80005c4:	20000000 	.word	0x20000000
+ 80005c8:	20000028 	.word	0x20000028
+
+080005cc <__libc_init_array>:
+ 80005cc:	b570      	push	{r4, r5, r6, lr}
+ 80005ce:	4d0d      	ldr	r5, [pc, #52]	@ (8000604 <__libc_init_array+0x38>)
+ 80005d0:	4c0d      	ldr	r4, [pc, #52]	@ (8000608 <__libc_init_array+0x3c>)
+ 80005d2:	1b64      	subs	r4, r4, r5
+ 80005d4:	10a4      	asrs	r4, r4, #2
+ 80005d6:	2600      	movs	r6, #0
+ 80005d8:	42a6      	cmp	r6, r4
+ 80005da:	d109      	bne.n	80005f0 <__libc_init_array+0x24>
+ 80005dc:	4d0b      	ldr	r5, [pc, #44]	@ (800060c <__libc_init_array+0x40>)
+ 80005de:	4c0c      	ldr	r4, [pc, #48]	@ (8000610 <__libc_init_array+0x44>)
+ 80005e0:	f000 f818 	bl	8000614 <_init>
+ 80005e4:	1b64      	subs	r4, r4, r5
+ 80005e6:	10a4      	asrs	r4, r4, #2
+ 80005e8:	2600      	movs	r6, #0
+ 80005ea:	42a6      	cmp	r6, r4
+ 80005ec:	d105      	bne.n	80005fa <__libc_init_array+0x2e>
+ 80005ee:	bd70      	pop	{r4, r5, r6, pc}
+ 80005f0:	f855 3b04 	ldr.w	r3, [r5], #4
+ 80005f4:	4798      	blx	r3
+ 80005f6:	3601      	adds	r6, #1
+ 80005f8:	e7ee      	b.n	80005d8 <__libc_init_array+0xc>
+ 80005fa:	f855 3b04 	ldr.w	r3, [r5], #4
+ 80005fe:	4798      	blx	r3
+ 8000600:	3601      	adds	r6, #1
+ 8000602:	e7f2      	b.n	80005ea <__libc_init_array+0x1e>
+ 8000604:	0800062c 	.word	0x0800062c
+ 8000608:	0800062c 	.word	0x0800062c
+ 800060c:	0800062c 	.word	0x0800062c
+ 8000610:	08000630 	.word	0x08000630
+
+08000614 <_init>:
+ 8000614:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000616:	bf00      	nop
+ 8000618:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 800061a:	bc08      	pop	{r3}
+ 800061c:	469e      	mov	lr, r3
+ 800061e:	4770      	bx	lr
+
+08000620 <_fini>:
+ 8000620:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000622:	bf00      	nop
+ 8000624:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000626:	bc08      	pop	{r3}
+ 8000628:	469e      	mov	lr, r3
+ 800062a:	4770      	bx	lr
